@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Astus — Le chargeur à induction modulaire</title>
+  <meta name="description" content="Découvrez Astus, un concept de chargeur à induction modulaire pensé pour accueillir votre smartphone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--bg:#f6f5f1;--ink:#171816;--muted:#696b66;--line:#deded8;--yellow:#e8dd50;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,select,textarea{font-family:"DM Sans",sans-serif}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit;text-decoration:none}
+    button:focus-visible,a:focus-visible{outline:3px solid #a6a000;outline-offset:4px}
+    img{display:block;max-width:100%}
+    .shell{width:min(1320px,calc(100% - 80px));margin:auto}
+    .site-header{position:relative;z-index:2;border-bottom:1px solid var(--line)}
+    .nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-family:"Manrope",sans-serif;font-size:24px;font-weight:800;letter-spacing:-1.5px}
+    .brand-mark{width:30px;height:30px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:800;line-height:1}
+    .nav-links{display:flex;align-items:center;gap:36px;color:#4f514d;font-size:13px;font-weight:700}
+    .nav-links a:hover{color:#000}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid transparent;border-radius:100px;padding:15px 21px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px)}
+    .button svg{width:17px;height:17px}
+    .button-dark{background:var(--ink);color:#fff}
+    .button-dark:hover{background:#393b35}
+    .button-light{background:#fff;color:var(--ink)}
+    .button-outline{border-color:#a9aaa2;background:transparent;color:var(--ink)}
+    .eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.19em;font-size:11px;font-weight:800}
+    .eyebrow:before{content:"";width:8px;height:8px;background:#a4a000;border-radius:50%}
+    .hero{padding:64px 0 80px}
+    .hero-grid{display:grid;grid-template-columns: .85fr 1.15fr;gap:58px;align-items:center}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:"Manrope",sans-serif}
+    h1{font-size:clamp(48px,5.6vw,88px);line-height:1.04;letter-spacing:-.065em;margin:25px 0}
+    .hero-copy>p{font-size:17px;line-height:1.75;color:var(--muted);max-width:475px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-note{margin-top:55px;display:flex;align-items:center;gap:13px;color:#777973;font-size:12px;font-weight:700;letter-spacing:.04em}
+    .hero-note .line{width:38px;height:1px;background:#a9aaa2}
+    .hero-visual{position:relative;background:#eaeae8;border-radius:30px;min-height:590px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;mix-blend-mode:multiply}
+    .visual-label{position:absolute;bottom:25px;left:25px;background:#fff;padding:12px 16px;border-radius:100px;font-size:12px;font-weight:700;display:flex;gap:9px;align-items:center}
+    .visual-label:before{content:"";width:7px;height:7px;background:#b8af25;border-radius:50%}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:30px}
+    .section-heading h2{font-size:clamp(36px,4.4vw,62px);line-height:1.12;letter-spacing:-.055em;margin:16px 0 0}
+    .section-heading p{max-width:360px;color:var(--muted);font-size:15px;line-height:1.7;margin:0}
+    .product-section{padding:55px 0 105px}
+    .gallery{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}
+    .gallery-main{background:#eaeae8;border-radius:24px;overflow:hidden;aspect-ratio:1.38}
+    .gallery-main img{width:100%;height:100%;object-fit:cover}
+    .gallery-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .thumb{padding:0;border:2px solid transparent;border-radius:18px;overflow:hidden;background:#eaeae8;cursor:pointer;min-height:0}
+    .thumb.active{border-color:#a49c21}
+    .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .thumb:hover img{transform:scale(1.05)}
+    .gallery-caption{color:#777973;font-size:12px;margin:14px 3px 0}
+    .how-section{background:#1c1e1b;color:#fff;padding:100px 0}
+    .how-section .eyebrow{color:var(--yellow)}
+    .how-section .eyebrow:before{background:var(--yellow)}
+    .how-section .section-heading p{color:#aeb1a9}
+    .demo-video{display:block;width:100%;max-height:680px;aspect-ratio:16/9;object-fit:contain;background:#111310;border:1px solid #41443f;border-radius:22px;margin-top:42px}
+    .video-error{display:none}
+    .video-fallback{border:1px solid #41443f;border-radius:22px;background:#111310;color:#aeb1a9;padding:34px;margin-top:42px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+    .video-fallback[hidden]{display:none}
+    .video-fallback strong{color:#fff;font-family:"Manrope",sans-serif;font-size:18px}
+    .video-fallback .button{background:var(--yellow);color:var(--ink)}
+    .video-fallback a{color:var(--yellow);text-decoration:underline}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+    .step{border:1px solid #41443f;border-radius:22px;padding:30px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}
+    .step-top{display:flex;justify-content:space-between;align-items:start}
+    .step-number{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:.15em}
+    .step-icon{width:47px;height:47px;border:1px solid #54574f;border-radius:14px;display:grid;place-items:center;color:var(--yellow)}
+    .step-icon svg{width:21px;height:21px}
+    .step h3{font-size:22px;letter-spacing:-.03em;margin:0 0 9px}
+    .step p{color:#aeb1a9;line-height:1.65;font-size:14px;margin:0}
+    .detail-section{padding:100px 0}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+    .detail-image{background:#eaeae8;border-radius:26px;overflow:hidden;aspect-ratio:1.13}
+    .detail-image img{width:100%;height:100%;object-fit:cover}
+    .detail-copy h2{font-size:clamp(36px,4.2vw,60px);line-height:1.1;letter-spacing:-.055em;margin:20px 0}
+    .detail-copy>p{color:var(--muted);line-height:1.8;font-size:16px;max-width:490px}
+    .features{list-style:none;padding:0;margin:30px 0 0}
+    .features li{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
+    .features svg{width:17px;height:17px;color:#858219}
+    .participate{padding:0 0 95px}
+    .participate-panel{background:var(--yellow);border-radius:30px;padding:68px 7%;display:flex;justify-content:space-between;align-items:center;gap:40px}
+    .participate-panel .eyebrow:before{background:var(--ink)}
+    .participate-panel h2{font-size:clamp(38px,4.3vw,62px);letter-spacing:-.06em;line-height:1.1;margin:19px 0}
+    .participate-panel p{line-height:1.7;max-width:520px;margin-bottom:0}
+    .participate-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex-shrink:0}
+    .participate-actions small{font-size:12px;max-width:240px;line-height:1.5}
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:#777973;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .footer .brand{font-size:19px;color:var(--ink)}
+    .footer .brand-mark{width:25px;height:25px;font-size:16px}
+    #share-status{min-height:20px}
+    @media(max-width:900px){.shell{width:min(100% - 40px,720px)}.nav-links{display:none}.hero-grid,.detail-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:50px}.hero-visual{min-height:480px}.hero-note{margin-top:35px}.gallery{grid-template-columns:1fr}.gallery-side{grid-template-columns:repeat(4,1fr)}.thumb{aspect-ratio:1}.steps{grid-template-columns:1fr}.step{min-height:210px}.participate-panel{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.shell{width:calc(100% - 32px)}.nav-inner{min-height:70px}.nav-inner>.button{padding:11px 14px;font-size:11px}.brand{font-size:21px}.hero{padding:37px 0 60px}h1{font-size:49px}.hero-copy>p{font-size:15px}.hero-visual{min-height:340px;border-radius:20px}.product-section,.detail-section{padding:65px 0}.how-section{padding:70px 0}.gallery-main{aspect-ratio:1.15}.gallery-side{gap:7px}.thumb{border-radius:10px}.participate{padding-bottom:65px}.participate-panel{padding:42px 28px;border-radius:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
+  </style>
+ </head>
+ <body>
+  <header class="site-header">
+   <div class="shell nav-inner">
+    <a href="#accueil" class="brand" aria-label="Astus, retour à l’accueil"><span class="brand-mark">A</span> ASTUS</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+     <a href="#produit">Le produit</a> <a href="#fonctionnement">Comment ça marche</a> <a href="#details">En détail</a>
+    </nav>
+    <a href="#participer" class="button button-dark">Participer <i data-lucide="arrow-up-right"></i></a>
+   </div>
+  </header>
+  <main>
+   <section id="accueil" class="hero">
+    <div class="shell hero-grid">
+     <div class="hero-copy">
+      <div class="eyebrow">Un nouveau geste de recharge</div>
+      <h1>La recharge
+       <br>
+       prend une
+       <br>
+       autre forme<span style="color:#a9a21e">.</span></h1>
+      <p>Découvrez Astus, un concept de chargeur à induction modulaire pensé pour accueillir votre smartphone et s’intégrer naturellement à votre quotidien.</p>
+      <div class="hero-actions">
+       <a href="#produit" class="button button-dark">Découvrir le produit <i data-lucide="arrow-down-right"></i></a> <a href="#participer" class="button button-outline">Participer au projet</a>
+      </div>
+      <div class="hero-note">
+       <span class="line"></span> DESIGN MODULAIRE · RECHARGE SANS FIL
+      </div>
+     </div>
+     <div class="hero-visual">
+      <img id="hero-product-image" src="_assets/MAHcxFfQCNk/1" alt="Vue de face du support de recharge Astus noir, avec ses bras modulaires et son logo jaune" loading="lazy"> <span class="visual-label">Le concept Astus</span>
+     </div>
+    </div>
+   </section>
+   <section id="produit" class="product-section">
+    <div class="shell">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow">Le produit sous tous les angles</div>
+       <h2>Pensé dans
+        <br>
+        les moindres détails.</h2>
+      </div>
+      <p>Explorez les différentes vues du support pour découvrir sa structure, ses appuis et son format compact.</p>
+     </div>
+     <div class="gallery">
+      <div class="gallery-main">
+       <img id="gallery-main-image" src="_assets/MAHcxMSEau8/1" alt="Vue en perspective du chargeur modulaire Astus noir" loading="lazy">
+      </div>
+      <div class="gallery-side" role="group" aria-label="Choisir une vue du produit">
+       <button class="thumb active" type="button" data-src="_assets/MAHcxMSEau8/1" data-alt="Vue en perspective du chargeur modulaire Astus noir" aria-label="Afficher la vue en perspective" aria-pressed="true"><img id="product-thumbnail-1" src="_assets/MAHcxMSEau8/1" alt="Vue en perspective" loading="lazy"></button> <button class="thumb" type="button" data-src="_assets/MAHcxMX1D4U/1" data-alt="Vue latérale du support Astus montrant ses appuis pour téléphone" aria-label="Afficher la vue latérale" aria-pressed="false"><img id="product-thumbnail-2" src="_assets/MAHcxMX1D4U/1" alt="Vue latérale" loading="lazy"></button> <button class="thumb" type="button" data-src="_assets/MAHcxPrkmd0/1" data-alt="Vue arrière du chargeur Astus et de sa prise secteur" aria-label="Afficher la vue arrière" aria-pressed="false"><img id="product-thumbnail-3" src="_assets/MAHcxPrkmd0/1" alt="Vue arrière avec prise" loading="lazy"></button> <button class="thumb" type="button" data-src="_assets/MAHcxHz1hVc/1" data-alt="Vue de dos du chargeur Astus montrant sa prise et ses bras latéraux" aria-label="Afficher la vue de dos" aria-pressed="false"><img id="product-thumbnail-4" src="_assets/MAHcxHz1hVc/1" alt="Vue de dos" loading="lazy"></button>
+      </div>
+     </div>
+     <p class="gallery-caption">Cliquez sur une miniature pour voir l’image en grand format.</p>
+    </div>
+   </section>
+   <section id="fonctionnement" class="how-section">
+    <div class="shell">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow">Démonstration en images</div>
+       <h2>Simple dans l’idée.
+        <br>
+        Ingénieux dans la forme.</h2>
+      </div>
+      <p>Les vues du prototype permettent de comprendre comment le support accueille le téléphone et se branche à une prise.</p>
+     </div>
+     <video id="chargeur-demo-video" class="demo-video" controls loop playsinline preload="metadata" aria-label="Démonstration du chargeur sans fil Astus">
+      <source src="D%C3%A9monstration%20chargeur%20induction.mp4" type="video/mp4">
+      Votre navigateur ne prend pas en charge la lecture vidéo.
+     </video>
+     <div id="chargeur-video-fallback" class="video-fallback" role="status" hidden>
+      <strong>La vidéo n’a pas pu être chargée automatiquement.</strong>
+      <span>Placez le fichier « Démonstration chargeur induction.mp4 » à côté de ce fichier HTML, ou sélectionnez-le ci-dessous.</span>
+      <button id="video-file-button" class="button" type="button"><i data-lucide="upload"></i> Choisir le fichier vidéo…</button>
+      <input id="video-file-input" type="file" accept="video/*" hidden>
+      <span>Ou <a href="D%C3%A9monstration%20chargeur%20induction.mp4" target="_blank" rel="noopener noreferrer">ouvrir la vidéo dans un nouvel onglet</a>.</span>
+     </div>
+     <div class="steps">
+      <article class="step">
+       <div class="step-top">
+        <span class="step-number">01 / POSITIONNER</span><span class="step-icon"><i data-lucide="smartphone"></i></span>
+       </div>
+       <div>
+        <h3>Placez le téléphone</h3>
+        <p>Le smartphone vient se poser sur la partie avant du support, entre ses points d’appui.</p>
+       </div>
+      </article>
+      <article class="step">
+       <div class="step-top">
+        <span class="step-number">02 / MAINTENIR</span><span class="step-icon"><i data-lucide="scan"></i></span>
+       </div>
+       <div>
+        <h3>Un support adapté</h3>
+        <p>La structure modulaire et ses bras latéraux sont conçus pour accompagner le maintien de l’appareil.</p>
+       </div>
+      </article>
+      <article class="step">
+       <div class="step-top">
+        <span class="step-number">03 / RECHARGER</span><span class="step-icon"><i data-lucide="zap"></i></span>
+       </div>
+       <div>
+        <h3>Rechargez sans câble</h3>
+        <p>Le concept associe un branchement secteur à une recharge par induction pour le téléphone.</p>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="details" class="detail-section">
+    <div class="shell detail-grid">
+     <div class="detail-image">
+      <img id="detail-product-image" src="_assets/MAHcxOCsspQ/1" alt="Profil du chargeur Astus montrant le support du téléphone et sa prise secteur" loading="lazy">
+     </div>
+     <div class="detail-copy">
+      <div class="eyebrow">Une autre perspective</div>
+      <h2>Un objet, plusieurs fonctions.</h2>
+      <p>La silhouette d’Astus réunit dans un même objet une base de maintien pour smartphone, des éléments modulaires et une connexion directe à la prise.</p>
+      <ul class="features">
+       <li><i data-lucide="check"></i> Support pour smartphone</li>
+       <li><i data-lucide="check"></i> Conception modulaire</li>
+       <li><i data-lucide="check"></i> Concept de recharge à induction</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+   <section id="participer" class="participate">
+    <div class="shell">
+     <div class="participate-panel">
+      <div>
+       <div class="eyebrow">Faire avancer l’idée</div>
+       <h2>Participez à
+        <br>
+        l’aventure Astus.</h2>
+       <p>Vous aimez le concept ? Aidez à le faire connaître en partageant cette présentation autour de vous.</p>
+      </div>
+      <div class="participate-actions">
+       <button id="share-button" class="button button-dark" type="button"><i data-lucide="share-2"></i> Partager le projet</button> <small id="share-status" role="status" aria-live="polite"></small>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="footer">
+   <div class="shell footer-inner">
+    <a href="#accueil" class="brand"><span class="brand-mark">A</span> ASTUS</a> <span>Astus · Concept de chargeur à induction modulaire</span>
+   </div>
+  </footer>
+  <script>
+    lucide.createIcons();
+
+    const video = document.getElementById('chargeur-demo-video');
+    const videoFallback = document.getElementById('chargeur-video-fallback');
+    const videoFileInput = document.getElementById('video-file-input');
+    let videoLoadedManually = false;
+
+    function showVideoFallback() {
+      if (videoLoadedManually) return;
+      video.classList.add('video-error');
+      video.removeAttribute('controls');
+      videoFallback.hidden = false;
+    }
+
+    video.querySelectorAll('source').forEach(source => {
+      source.addEventListener('error', showVideoFallback);
+    });
+    video.addEventListener('error', showVideoFallback);
+    video.addEventListener('loadeddata', () => {
+      video.classList.remove('video-error');
+      video.setAttribute('controls', '');
+      videoFallback.hidden = true;
+    });
+
+    document.getElementById('video-file-button').addEventListener('click', () => {
+      videoFileInput.click();
+    });
+
+    videoFileInput.addEventListener('change', () => {
+      const file = videoFileInput.files && videoFileInput.files[0];
+      if (!file) return;
+      videoLoadedManually = true;
+      video.querySelectorAll('source').forEach(source => source.remove());
+      video.src = URL.createObjectURL(file);
+      video.load();
+      video.setAttribute('controls', '');
+      video.classList.remove('video-error');
+      videoFallback.hidden = true;
+      video.play().catch(() => {});
+    });
+
+    const galleryImage = document.getElementById('gallery-main-image');
+    document.querySelectorAll('.thumb').forEach(button => {
+      button.addEventListener('click', () => {
+        galleryImage.src = button.dataset.src;
+        galleryImage.alt = button.dataset.alt;
+        document.querySelectorAll('.thumb').forEach(item => {
+          item.classList.remove('active');
+          item.setAttribute('aria-pressed', 'false');
+        });
+        button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    document.getElementById('share-button').addEventListener('click', async () => {
+      const status = document.getElementById('share-status');
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({title: 'Astus — chargeur à induction modulaire', text: 'Découvrez le projet Astus.', url});
+          status.textContent = 'Merci d’avoir partagé le projet !';
+        } catch (error) {
+          if (error.name !== 'AbortError') status.textContent = 'Le partage n’a pas pu être ouvert.';
+        }
+      } else {
+        const field = document.createElement('textarea');
+        field.value = url;
+        field.setAttribute('aria-label', 'Adresse de la page à partager');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        status.textContent = copied ? 'Adresse de la page copiée !' : 'Copiez l’adresse de cette page pour la partager.';
+      }
+    });
+  </script>
+ </body>
+</html>
