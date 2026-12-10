@@ -306,6 +306,24 @@
       video.play().catch(() => {});
     });
 
+    let videoWasPlaying = false;
+    const videoVisibilityObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (videoWasPlaying) {
+            videoWasPlaying = false;
+            video.play().catch(() => {});
+          }
+        } else {
+          if (!video.paused) {
+            videoWasPlaying = true;
+            video.pause();
+          }
+        }
+      });
+    }, {threshold: 0.25});
+    videoVisibilityObserver.observe(video);
+
     const galleryImage = document.getElementById('gallery-main-image');
     document.querySelectorAll('.thumb').forEach(button => {
       button.addEventListener('click', () => {
