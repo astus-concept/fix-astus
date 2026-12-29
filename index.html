@@ -75,14 +75,6 @@
     .video-fallback strong{color:#fff;font-family:"Manrope",sans-serif;font-size:18px}
     .video-fallback .button{background:var(--yellow);color:var(--ink)}
     .video-fallback a{color:var(--yellow);text-decoration:underline}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
-    .step{border:1px solid #41443f;border-radius:22px;padding:30px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between}
-    .step-top{display:flex;justify-content:space-between;align-items:start}
-    .step-number{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:.15em}
-    .step-icon{width:47px;height:47px;border:1px solid #54574f;border-radius:14px;display:grid;place-items:center;color:var(--yellow)}
-    .step-icon svg{width:21px;height:21px}
-    .step h3{font-size:22px;letter-spacing:-.03em;margin:0 0 9px}
-    .step p{color:#aeb1a9;line-height:1.65;font-size:14px;margin:0}
     .detail-section{padding:100px 0}
     .detail-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
     .detail-image{background:#eaeae8;border-radius:26px;overflow:hidden;aspect-ratio:1.13}
@@ -104,7 +96,7 @@
     .footer .brand{font-size:19px;color:var(--ink)}
     .footer .brand-mark{width:25px;height:25px;font-size:16px}
     #share-status{min-height:20px}
-    @media(max-width:900px){.shell{width:min(100% - 40px,720px)}.nav-links{display:none}.hero-grid,.detail-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:50px}.hero-visual{min-height:480px}.hero-note{margin-top:35px}.gallery{grid-template-columns:1fr}.gallery-side{grid-template-columns:repeat(4,1fr)}.thumb{aspect-ratio:1}.steps{grid-template-columns:1fr}.step{min-height:210px}.participate-panel{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}}
+    @media(max-width:900px){.shell{width:min(100% - 40px,720px)}.nav-links{display:none}.hero-grid,.detail-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:50px}.hero-visual{min-height:480px}.hero-note{margin-top:35px}.gallery{grid-template-columns:1fr}.gallery-side{grid-template-columns:repeat(4,1fr)}.thumb{aspect-ratio:1}.participate-panel{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}}
     @media(max-width:560px){.shell{width:calc(100% - 32px)}.nav-inner{min-height:70px}.nav-inner>.button{padding:11px 14px;font-size:11px}.brand{font-size:21px}.hero{padding:37px 0 60px}h1{font-size:49px}.hero-copy>p{font-size:15px}.hero-visual{min-height:340px;border-radius:20px}.product-section,.detail-section{padding:65px 0}.how-section{padding:70px 0}.gallery-main{aspect-ratio:1.15}.gallery-side{gap:7px}.thumb{border-radius:10px}.participate{padding-bottom:65px}.participate-panel{padding:42px 28px;border-radius:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
   </style>
  </head>
@@ -113,7 +105,7 @@
    <div class="shell nav-inner">
     <a href="#accueil" class="brand" aria-label="FixAstus, retour à l’accueil"><span class="brand-mark">A</span> FixAstus</a>
     <nav class="nav-links" aria-label="Navigation principale">
-     <a href="#produit">Le produit</a> <a href="#fonctionnement">Comment ça marche</a> <a href="#details">En détail</a>
+     <a href="#produit">Le produit</a> <a href="#fonctionnement">Comment ça marche</a> <a href="#details">Impact écologique</a>
     </nav>
     <a href="https://www.onparticipe.fr/c/bCc9XD8s" target="_blank" rel="noopener noreferrer" class="button button-yellow">Participer <i data-lucide="arrow-up-right"></i></a>
    </div>
@@ -185,44 +177,6 @@
       <input id="video-file-input" type="file" accept="video/*" hidden>
       <span>Ou <a href="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" target="_blank" rel="noopener noreferrer">ouvrir la vidéo dans un nouvel onglet</a>.</span>
      </div>
-     <div class="steps">
-      <article class="step">
-       <div class="step-top">
-        <span class="step-number">01 / POSITIONNER</span><span class="step-icon"><i data-lucide="smartphone"></i></span>
-       </div>
-       <div>
-        <h3>Placez les Appareils</h3>
-        <p>Faites glisser les appareils sur les plateaux de charge</p>
-       </div>
-      </article>
-      <article class="step">
-       <div class="step-top">
-        <span class="step-number">02 / MAINTENIR</span><span class="step-icon"><i data-lucide="scan"></i></span>
-       </div>
-       <div>
-        <h3>Un support adapté</h3>
-        <p>Une astucieuse idée de plateaux interchangeables.</p>
-       </div>
-      </article>
-      <article class="step">
-       <div class="step-top">
-        <span class="step-number">03 / RECHARGER</span><span class="step-icon"><i data-lucide="zap"></i></span>
-       </div>
-       <div>
-        <h3>Rechargez sans câble</h3>
-        <p>Une compatibilité de 90 % avec les téléphones et montres connectées du marché.</p>
-       </div>
-      </article>
-      <article class="step">
-       <div class="step-top">
-        <span class="step-number">04 / Evolution</span><span class="step-icon"><i data-lucide="arrow-up-right"></i></span>
-       </div>
-       <div>
-        <h3>Evolution des supports</h3>
-        <p>Évolution des supports amovibles au fil du temps : du téléphone à la montre, jusqu'aux lunettes connectées.</p>
-       </div>
-      </article>
-     </div>
     </div>
    </section>
    <section id="details" class="detail-section">
@@ -231,13 +185,14 @@
       <img id="detail-product-image" src="_assets/Astus-induction-chargeur.png" alt="Profil du chargeur FixAstus montrant le support du téléphone et sa prise secteur" loading="lazy">
      </div>
      <div class="detail-copy">
-      <div class="eyebrow">Une autre perspective</div>
-      <h2>Un objet, plusieurs fonctions.</h2>
-      <p>La silhouette d’Astus réunit dans un même objet une base de maintien pour smartphone, des éléments modulaires et une connexion directe à la prise.</p>
+      <div class="eyebrow">Moins d’accessoires, plus de partage</div>
+      <h2>Un geste simple pour la planète.</h2>
+      <p>Grâce à la recharge par induction, FixAstus permet de se passer des câbles pour recharger son téléphone. Dans une maison, un bureau ou un lieu partagé, un seul chargeur peut ainsi servir à plusieurs personnes au lieu d’imposer un chargeur et des câbles pour chacun.</p>
       <ul class="features">
-       <li><i data-lucide="check"></i> Support pour smartphone</li>
-       <li><i data-lucide="check"></i> Conception modulaire</li>
-       <li><i data-lucide="check"></i> Concept de recharge à induction</li>
+       <li><i data-lucide="check"></i> Moins de câbles à produire, perdre et remplacer</li>
+       <li><i data-lucide="check"></i> Un chargeur mutualisé plutôt qu’un par appareil</li>
+       <li><i data-lucide="check"></i> Moins d’achats et de déchets électroniques potentiels</li>
+       <li><i data-lucide="check"></i> Un coût réduit pour les foyers et les espaces partagés</li>
       </ul>
      </div>
     </div>
