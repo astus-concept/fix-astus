@@ -22,7 +22,7 @@
     button:focus-visible,a:focus-visible{outline:3px solid #a6a000;outline-offset:4px}
     img{display:block;max-width:100%}
     .shell{width:min(1320px,calc(100% - 80px));margin:auto}
-    .site-header{position:relative;z-index:2;border-bottom:1px solid var(--line)}
+    .site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(246,245,241,.96);backdrop-filter:blur(12px)}
     .nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}
     .brand{display:inline-flex;align-items:center;gap:11px;font-family:"Manrope",sans-serif;font-size:24px;font-weight:800;letter-spacing:-1.5px}
     .brand-mark{width:30px;height:30px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:800;line-height:1}
@@ -75,16 +75,7 @@
     .video-fallback strong{color:#fff;font-family:"Manrope",sans-serif;font-size:18px}
     .video-fallback .button{background:var(--yellow);color:var(--ink)}
     .video-fallback a{color:var(--yellow);text-decoration:underline}
-    .detail-section{padding:100px 0}
-    .detail-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
-    .detail-image{background:#eaeae8;border-radius:26px;overflow:hidden;aspect-ratio:1.13}
-    .detail-image img{width:100%;height:100%;object-fit:cover}
-    .detail-copy h2{font-size:clamp(36px,4.2vw,60px);line-height:1.1;letter-spacing:-.055em;margin:20px 0}
-    .detail-copy>p{color:var(--muted);line-height:1.8;font-size:16px;max-width:490px}
-    .features{list-style:none;padding:0;margin:30px 0 0}
-    .features li{display:flex;align-items:center;gap:13px;padding:15px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}
-    .features svg{width:17px;height:17px;color:#858219}
-    .participate{padding:0 0 95px}
+    .participate{padding:95px 0}
     .participate-panel{background:var(--yellow);border-radius:30px;padding:68px 7%;display:flex;justify-content:space-between;align-items:center;gap:40px}
     .participate-panel .eyebrow:before{background:var(--ink)}
     .participate-panel h2{font-size:clamp(38px,4.3vw,62px);letter-spacing:-.06em;line-height:1.1;margin:19px 0}
@@ -96,8 +87,8 @@
     .footer .brand{font-size:19px;color:var(--ink)}
     .footer .brand-mark{width:25px;height:25px;font-size:16px}
     #share-status{min-height:20px}
-    @media(max-width:900px){.shell{width:min(100% - 40px,720px)}.nav-links{display:none}.hero-grid,.detail-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:50px}.hero-visual{min-height:480px}.hero-note{margin-top:35px}.gallery{grid-template-columns:1fr}.gallery-side{grid-template-columns:repeat(4,1fr)}.thumb{aspect-ratio:1}.participate-panel{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}}
-    @media(max-width:560px){.shell{width:calc(100% - 32px)}.nav-inner{min-height:70px}.nav-inner>.button{padding:11px 14px;font-size:11px}.brand{font-size:21px}.hero{padding:37px 0 60px}h1{font-size:49px}.hero-copy>p{font-size:15px}.hero-visual{min-height:340px;border-radius:20px}.product-section,.detail-section{padding:65px 0}.how-section{padding:70px 0}.gallery-main{aspect-ratio:1.15}.gallery-side{gap:7px}.thumb{border-radius:10px}.participate{padding-bottom:65px}.participate-panel{padding:42px 28px;border-radius:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
+    @media(max-width:900px){.shell{width:min(100% - 40px,720px)}.nav-links{display:none}.hero-grid{grid-template-columns:1fr;gap:35px}.hero{padding-top:50px}.hero-visual{min-height:480px}.hero-note{margin-top:35px}.gallery{grid-template-columns:1fr}.gallery-side{grid-template-columns:repeat(4,1fr)}.thumb{aspect-ratio:1}.participate-panel{align-items:flex-start;flex-direction:column}.section-heading{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.shell{width:calc(100% - 32px)}.nav-inner{min-height:70px}.nav-inner>.button{padding:11px 14px;font-size:11px}.brand{font-size:21px}.hero{padding:37px 0 60px}h1{font-size:49px}.hero-copy>p{font-size:15px}.hero-visual{min-height:340px;border-radius:20px}.product-section{padding:65px 0}.how-section{padding:70px 0}.gallery-main{aspect-ratio:1.15}.gallery-side{gap:7px}.thumb{border-radius:10px}.participate-panel{padding:42px 28px;border-radius:22px}.footer-inner{flex-direction:column;align-items:flex-start}}
   </style>
  </head>
  <body>
@@ -105,7 +96,7 @@
    <div class="shell nav-inner">
     <a href="#accueil" class="brand" aria-label="FixAstus, retour à l’accueil"><span class="brand-mark">A</span> FixAstus</a>
     <nav class="nav-links" aria-label="Navigation principale">
-     <a href="#produit">Le produit</a> <a href="#fonctionnement">Comment ça marche</a> <a href="#details">Impact écologique</a>
+     <a href="#produit">Le produit</a> <a href="#fonctionnement">Comment ça marche</a>
     </nav>
     <a href="https://www.onparticipe.fr/c/bCc9XD8s" target="_blank" rel="noopener noreferrer" class="button button-yellow">Participer <i data-lucide="arrow-up-right"></i></a>
    </div>
@@ -176,24 +167,6 @@
       <button id="video-file-button" class="button" type="button"><i data-lucide="upload"></i> Choisir le fichier vidéo…</button>
       <input id="video-file-input" type="file" accept="video/*" hidden>
       <span>Ou <a href="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" target="_blank" rel="noopener noreferrer">ouvrir la vidéo dans un nouvel onglet</a>.</span>
-     </div>
-    </div>
-   </section>
-   <section id="details" class="detail-section">
-    <div class="shell detail-grid">
-     <div class="detail-image">
-      <img id="detail-product-image" src="_assets/Astus-induction-chargeur.png" alt="Profil du chargeur FixAstus montrant le support du téléphone et sa prise secteur" loading="lazy">
-     </div>
-     <div class="detail-copy">
-      <div class="eyebrow">Moins d’accessoires, plus de partage</div>
-      <h2>Un geste simple pour la planète.</h2>
-      <p>Grâce à la recharge par induction, FixAstus permet de se passer des câbles pour recharger son téléphone. Dans une maison, un bureau ou un lieu partagé, un seul chargeur peut ainsi servir à plusieurs personnes au lieu d’imposer un chargeur et des câbles pour chacun.</p>
-      <ul class="features">
-       <li><i data-lucide="check"></i> Moins de câbles à produire, perdre et remplacer</li>
-       <li><i data-lucide="check"></i> Un chargeur mutualisé plutôt qu’un par appareil</li>
-       <li><i data-lucide="check"></i> Moins d’achats et de déchets électroniques potentiels</li>
-       <li><i data-lucide="check"></i> Un coût réduit pour les foyers et les espaces partagés</li>
-      </ul>
      </div>
     </div>
    </section>
