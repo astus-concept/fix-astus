@@ -103,6 +103,30 @@
    </div>
   </header>
   <main>
+   <section id="fonctionnement" class="how-section">
+    <div class="shell">
+     <div class="section-heading">
+      <div>
+       <div class="eyebrow">Démonstration en images</div>
+       <h2>Simple dans l’idée.
+        <br>
+        Ingénieux dans la forme.</h2>
+      </div>
+      <p>Les vues du prototype permettent de comprendre comment le support accueille le téléphone et se branche à une prise.</p>
+     </div>
+     <video id="chargeur-demo-video" class="demo-video" controls loop autoplay muted playsinline preload="auto" aria-label="Démonstration du chargeur sans fil FixAstus">
+      <source src="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" type="video/mp4">
+      Votre navigateur ne prend pas en charge la lecture vidéo.
+     </video>
+     <div id="chargeur-video-fallback" class="video-fallback" role="status" hidden>
+      <strong>La vidéo n’a pas pu être chargée automatiquement.</strong>
+      <span>Placez le fichier « Démonstration chargeur induction.mp4 » à côté de ce fichier HTML, ou sélectionnez-le ci-dessous.</span>
+      <button id="video-file-button" class="button" type="button"><i data-lucide="upload"></i> Choisir le fichier vidéo…</button>
+      <input id="video-file-input" type="file" accept="video/*" hidden>
+      <span>Ou <a href="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" target="_blank" rel="noopener noreferrer">ouvrir la vidéo dans un nouvel onglet</a>.</span>
+     </div>
+    </div>
+   </section>
    <section id="accueil" class="hero">
     <div class="shell hero-grid">
      <div class="hero-copy">
@@ -147,30 +171,6 @@
      <p class="gallery-caption">Cliquez sur une miniature pour voir l’image en grand format.</p>
     </div>
    </section>
-   <section id="fonctionnement" class="how-section">
-    <div class="shell">
-     <div class="section-heading">
-      <div>
-       <div class="eyebrow">Démonstration en images</div>
-       <h2>Simple dans l’idée.
-        <br>
-        Ingénieux dans la forme.</h2>
-      </div>
-      <p>Les vues du prototype permettent de comprendre comment le support accueille le téléphone et se branche à une prise.</p>
-     </div>
-     <video id="chargeur-demo-video" class="demo-video" controls loop playsinline preload="metadata" aria-label="Démonstration du chargeur sans fil FixAstus">
-      <source src="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" type="video/mp4">
-      Votre navigateur ne prend pas en charge la lecture vidéo.
-     </video>
-     <div id="chargeur-video-fallback" class="video-fallback" role="status" hidden>
-      <strong>La vidéo n’a pas pu être chargée automatiquement.</strong>
-      <span>Placez le fichier « Démonstration chargeur induction.mp4 » à côté de ce fichier HTML, ou sélectionnez-le ci-dessous.</span>
-      <button id="video-file-button" class="button" type="button"><i data-lucide="upload"></i> Choisir le fichier vidéo…</button>
-      <input id="video-file-input" type="file" accept="video/*" hidden>
-      <span>Ou <a href="_assets/D%C3%A9monstration%20chargeur%20induction.mp4" target="_blank" rel="noopener noreferrer">ouvrir la vidéo dans un nouvel onglet</a>.</span>
-     </div>
-    </div>
-   </section>
    <section id="participer" class="participate">
     <div class="shell">
      <div class="participate-panel">
@@ -208,6 +208,11 @@
       videoFallback.hidden = false;
     }
 
+    function playVideoAutomatically() {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+
     video.querySelectorAll('source').forEach(source => {
       source.addEventListener('error', showVideoFallback);
     });
@@ -216,7 +221,9 @@
       video.classList.remove('video-error');
       video.setAttribute('controls', '');
       videoFallback.hidden = true;
+      playVideoAutomatically();
     });
+    playVideoAutomatically();
 
     document.getElementById('video-file-button').addEventListener('click', () => {
       videoFileInput.click();
