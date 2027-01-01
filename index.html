@@ -68,6 +68,7 @@
     .how-section{background:#1c1e1b;color:#fff;padding:100px 0}
     .how-section .eyebrow{color:var(--yellow)}
     .how-section .eyebrow:before{background:var(--yellow)}
+    .how-section .section-heading p{color:#aeb1a9}
     .how-section .section-heading{display:block}
     .how-section .section-heading h2{font-size:clamp(30px,3.5vw,48px);white-space:nowrap}
     .how-section .section-heading p{color:#aeb1a9;max-width:520px;margin-top:18px}
@@ -210,9 +211,14 @@
 
     function playVideoAutomatically() {
       video.muted = false;
-      video.play().catch(() => {
-        // Certains navigateurs exigent une interaction avant la lecture avec son.
-      });
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Les navigateurs autorisent l’autoplay silencieux sans interaction.
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
     }
 
     function enableVideoSound() {
